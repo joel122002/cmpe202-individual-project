@@ -11,3 +11,5 @@ java -jar target/event-stream-analyzer-1.0-SNAPSHOT.jar --file events.txt --outd
 ```
 
 Malformed records are skipped. Percentiles use nearest rank; median uses the average of the two middle values for even-sized inputs. Standard deviation is population standard deviation.
+
+The timestamp field is accepted for input completeness and is not used in aggregation. Extra fields are ignored.
