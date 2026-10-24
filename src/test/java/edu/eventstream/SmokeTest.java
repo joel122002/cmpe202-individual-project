@@ -9,4 +9,9 @@ class SmokeTest {
     void testInfrastructureRuns() {
         assertTrue(true);
     }
+
+    @Test
+    void parserReadsUnquotedPairs() {
+        assertTrue(new EventParser().parse("ts=1 sensor=temp reading=21").containsKey("sensor"));
+    }
 }
