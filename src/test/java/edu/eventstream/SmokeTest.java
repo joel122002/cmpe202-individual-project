@@ -14,4 +14,9 @@ class SmokeTest {
     void parserReadsUnquotedPairs() {
         assertTrue(new EventParser().parse("ts=1 sensor=temp reading=21").containsKey("sensor"));
     }
+
+    @Test
+    void parserReadsQuotedValues() {
+        assertTrue(new EventParser().parse("ts=1 msg=\"Heartbeat OK\"").get("msg").contains(" "));
+    }
 }
