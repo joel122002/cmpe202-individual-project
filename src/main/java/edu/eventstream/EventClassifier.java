@@ -13,6 +13,11 @@ public final class EventClassifier {
             if (fields.containsKey("severity") && fields.containsKey("device"))
                 return Optional.of(new DeviceEvent(Severity.valueOf(fields.get("severity")), fields.get("device")));
         } catch (IllegalArgumentException ignored) { }
+        try {
+            String result = fields.get("result");
+            if (fields.containsKey("user") && fields.containsKey("door") && ("GRANTED".equals(result) || "DENIED".equals(result)))
+                return Optional.of(new AccessRecord(fields.get("user"), fields.get("door"), result, Integer.parseInt(fields.get("duration_ms"))));
+        } catch (NumberFormatException ignored) { }
         return Optional.empty();
     }
 }
