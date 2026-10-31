@@ -19,4 +19,9 @@ class SmokeTest {
     void parserReadsQuotedValues() {
         assertTrue(new EventParser().parse("ts=1 msg=\"Heartbeat OK\"").get("msg").contains(" "));
     }
+
+    @Test
+    void malformedQuotedLineIsEmpty() {
+        assertTrue(new EventParser().parse("ts=1 msg=\"unfinished").isEmpty());
+    }
 }
