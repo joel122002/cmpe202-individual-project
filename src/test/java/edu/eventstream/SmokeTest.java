@@ -3,6 +3,7 @@ package edu.eventstream;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.util.List;
 
 class SmokeTest {
     @Test
@@ -23,5 +24,11 @@ class SmokeTest {
     @Test
     void malformedQuotedLineIsEmpty() {
         assertTrue(new EventParser().parse("ts=1 msg=\"unfinished").isEmpty());
+    }
+
+    @Test
+    void sensorAggregationGroupsByName() {
+        var result = new SensorAggregator().aggregate(List.of(new SensorReading("temp", 2), new SensorReading("temp", 4)));
+        assertTrue(result.get("temp").get("count").equals(2));
     }
 }
