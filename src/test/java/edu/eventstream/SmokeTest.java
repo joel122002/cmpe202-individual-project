@@ -31,4 +31,10 @@ class SmokeTest {
         var result = new SensorAggregator().aggregate(List.of(new SensorReading("temp", 2), new SensorReading("temp", 4)));
         assertTrue(result.get("temp").get("count").equals(2));
     }
+
+    @Test
+    void sensorAggregationRoundsDecimalValues() {
+        var result = new SensorAggregator().aggregate(List.of(new SensorReading("temp", 1.24)));
+        assertTrue(result.get("temp").get("average").equals(1.2));
+    }
 }
