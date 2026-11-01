@@ -37,4 +37,10 @@ class SmokeTest {
         var result = new SensorAggregator().aggregate(List.of(new SensorReading("temp", 1.24)));
         assertTrue(result.get("temp").get("average").equals(1.2));
     }
+
+    @Test
+    void deviceAggregationCountsSeverities() {
+        var result = new DeviceAggregator().aggregate(List.of(new DeviceEvent(Severity.INFO, "d"), new DeviceEvent(Severity.ERROR, "d")));
+        assertTrue(((Map<?, ?>) result.get("by_severity")).get("ERROR").equals(1));
+    }
 }
