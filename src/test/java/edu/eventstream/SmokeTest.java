@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.List;
+import java.util.Map;
 
 class SmokeTest {
     @Test
@@ -42,5 +43,11 @@ class SmokeTest {
     void deviceAggregationCountsSeverities() {
         var result = new DeviceAggregator().aggregate(List.of(new DeviceEvent(Severity.INFO, "d"), new DeviceEvent(Severity.ERROR, "d")));
         assertTrue(((Map<?, ?>) result.get("by_severity")).get("ERROR").equals(1));
+    }
+
+    @Test
+    void deviceAggregationPrefersHigherSeverityOnTie() {
+        var result = new DeviceAggregator().aggregate(List.of(new DeviceEvent(Severity.INFO, "d"), new DeviceEvent(Severity.ERROR, "d")));
+        assertTrue(((Map<?, ?>) ((Map<?, ?>) result.get("by_device")).get("d")).get("most_frequent_severity").equals("ERROR"));
     }
 }
