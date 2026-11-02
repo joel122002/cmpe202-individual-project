@@ -4,6 +4,12 @@ import java.util.Map;
 import java.util.Optional;
 
 public final class EventClassifier {
+    private final EventParser parser = new EventParser();
+
+    public Optional<Record> classifyLine(String line) {
+        return classify(parser.parse(line));
+    }
+
     public Optional<Record> classify(Map<String, String> fields) {
         try {
             if (fields.containsKey("sensor") && fields.containsKey("reading"))
