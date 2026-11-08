@@ -50,4 +50,10 @@ class SmokeTest {
         var result = new DeviceAggregator().aggregate(List.of(new DeviceEvent(Severity.INFO, "d"), new DeviceEvent(Severity.ERROR, "d")));
         assertTrue(((Map<?, ?>) ((Map<?, ?>) result.get("by_device")).get("d")).get("most_frequent_severity").equals("ERROR"));
     }
+
+    @Test
+    void accessAggregationCountsResults() {
+        var result = new AccessAggregator().aggregate(List.of(new AccessRecord("u", "door", "GRANTED", 12)));
+        assertTrue(((Map<?, ?>) result.get("door")).get("results").toString().contains("GRANTED=1"));
+    }
 }
