@@ -67,4 +67,9 @@ class SmokeTest {
         var records = List.of(new AccessRecord("u", "door", "DENIED", 1), new AccessRecord("u", "door", "DENIED", 2), new AccessRecord("u", "door", "DENIED", 3));
         assertTrue(((Map<?, ?>) new AccessAggregator().aggregate(records).get("door")).get("flagged_users").toString().contains("u"));
     }
+
+    @Test
+    void percentileAtNinetyNineUsesLastValue() {
+        assertTrue(AccessAggregator.percentile(List.of(4, 8, 12), .99) == 12);
+    }
 }
