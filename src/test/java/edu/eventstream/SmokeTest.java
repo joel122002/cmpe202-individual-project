@@ -56,4 +56,9 @@ class SmokeTest {
         var result = new AccessAggregator().aggregate(List.of(new AccessRecord("u", "door", "GRANTED", 12)));
         assertTrue(((Map<?, ?>) result.get("door")).get("results").toString().contains("GRANTED=1"));
     }
+
+    @Test
+    void nearestRankUsesSortedIndex() {
+        assertTrue(AccessAggregator.percentile(List.of(10, 20, 30, 40), .50) == 20);
+    }
 }
