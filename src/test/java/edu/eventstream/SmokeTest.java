@@ -61,4 +61,10 @@ class SmokeTest {
     void nearestRankUsesSortedIndex() {
         assertTrue(AccessAggregator.percentile(List.of(10, 20, 30, 40), .50) == 20);
     }
+
+    @Test
+    void accessAggregationFlagsThreeDeniedAttempts() {
+        var records = List.of(new AccessRecord("u", "door", "DENIED", 1), new AccessRecord("u", "door", "DENIED", 2), new AccessRecord("u", "door", "DENIED", 3));
+        assertTrue(((Map<?, ?>) new AccessAggregator().aggregate(records).get("door")).get("flagged_users").toString().contains("u"));
+    }
 }
