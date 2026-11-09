@@ -11,7 +11,11 @@ public final class AccessAggregator {
         Map<String, List<AccessRecord>> doors = new LinkedHashMap<>();
         records.forEach(r -> doors.computeIfAbsent(r.door(), ignored -> new ArrayList<>()).add(r));
         Map<String, Object> result = new LinkedHashMap<>();
-        doors.forEach((door, values) -> {
+        doors.forEach((door, values) -> result.put(door, doorResult(values)));
+        return result;
+    }
+
+    private Map<String, Object> doorResult(List<AccessRecord> values) {
             List<Integer> durations = values.stream().map(AccessRecord::durationMs).sorted().toList();
             Map<String, Object> times = new LinkedHashMap<>();
             times.put("min", durations.get(0));
@@ -24,9 +28,7 @@ public final class AccessAggregator {
             counts.put("DENIED", (int) values.stream().filter(r -> r.result().equals("DENIED")).count());
             Map<String, Integer> denied = new LinkedHashMap<>();
             values.stream().filter(r -> r.result().equals("DENIED")).forEach(r -> denied.merge(r.user(), 1, Integer::sum));
-            result.put(door, Map.of("decision_times", times, "results", counts, "flagged_users", denied.entrySet().stream().filter(e -> e.getValue() >= 3).map(Map.Entry::getKey).sorted(Comparator.naturalOrder()).toList()));
-        });
-        return result;
+            return Map.of("decision_times", times, "results", counts, "flagged_users", denied.entrySet().stream().filter(e -> e.getValue() >= 3).map(Map.Entry::getKey).sorted(Comparator.naturalOrder()).toList());
     }
 
     static int percentile(List<Integer> sorted, double p) { return sorted.get((int) Math.ceil(p * sorted.size()) - 1); }
