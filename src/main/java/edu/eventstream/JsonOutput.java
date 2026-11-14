@@ -12,6 +12,9 @@ public final class JsonOutput {
 
     public void write(Path outdir, Map<String, ?> sensors, Map<String, ?> devices, Map<String, ?> access) throws IOException {
         Files.createDirectories(outdir);
+        if (sensors == null) sensors = Map.of();
+        if (devices == null) devices = Map.of();
+        if (access == null) access = Map.of();
         write(outdir.resolve("sensors.json"), sensors);
         write(outdir.resolve("devices.json"), devices);
         write(outdir.resolve("access.json"), access);
