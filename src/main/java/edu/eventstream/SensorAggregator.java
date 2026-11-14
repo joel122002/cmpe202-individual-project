@@ -29,6 +29,7 @@ public final class SensorAggregator {
 
     static Number number(double value) {
         double rounded = Math.round(value * 10.0) / 10.0;
+        if (rounded == 0) rounded = 0;
         return rounded == Math.rint(rounded) ? (long) rounded : rounded;
     }
 }
