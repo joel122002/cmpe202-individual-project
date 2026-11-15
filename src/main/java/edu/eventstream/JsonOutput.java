@@ -7,7 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
 
-public final class JsonOutput {
+public final class JsonOutput implements OutputWriter {
     private final ObjectMapper mapper = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
 
     public void write(Path outdir, Map<String, ?> sensors, Map<String, ?> devices, Map<String, ?> access) throws IOException {
