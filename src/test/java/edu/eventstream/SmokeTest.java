@@ -79,4 +79,9 @@ class SmokeTest {
         assertTrue(classifier.classifyLine("ts=1 sensor=temp reading=2").orElseThrow() instanceof SensorReading);
         assertTrue(classifier.classifyLine("ts=1 severity=INFO device=d").orElseThrow() instanceof DeviceEvent);
     }
+
+    @Test
+    void classifierSkipsInvalidRecords() {
+        assertTrue(new EventClassifier().classifyLine("ts=1 severity=BOGUS device=d").isEmpty());
+    }
 }
