@@ -72,4 +72,11 @@ class SmokeTest {
     void percentileAtNinetyNineUsesLastValue() {
         assertTrue(AccessAggregator.percentile(List.of(4, 8, 12), .99) == 12);
     }
+
+    @Test
+    void classifierRecognizesSensorAndDevice() {
+        var classifier = new EventClassifier();
+        assertTrue(classifier.classifyLine("ts=1 sensor=temp reading=2").orElseThrow() instanceof SensorReading);
+        assertTrue(classifier.classifyLine("ts=1 severity=INFO device=d").orElseThrow() instanceof DeviceEvent);
+    }
 }
