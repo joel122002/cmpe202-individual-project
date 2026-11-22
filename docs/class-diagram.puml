@@ -1,0 +1,25 @@
+@startuml
+class Main
+class EventParser
+class EventClassifier <<Factory-like>>
+interface Record
+class SensorReading
+class DeviceEvent
+class AccessRecord
+interface OutputWriter
+class JsonOutput
+class SensorAggregator <<Strategy-like>>
+class DeviceAggregator <<Strategy-like>>
+class AccessAggregator <<Strategy-like>>
+Main --> EventParser
+Main --> EventClassifier
+EventClassifier ..> Record : creates
+Record <|.. SensorReading
+Record <|.. DeviceEvent
+Record <|.. AccessRecord
+Main --> SensorAggregator
+Main --> DeviceAggregator
+Main --> AccessAggregator
+OutputWriter <|.. JsonOutput
+Main --> OutputWriter
+@enduml
