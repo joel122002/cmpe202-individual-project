@@ -1,6 +1,8 @@
 package edu.eventstream;
 
 import java.util.ArrayList;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,7 +30,7 @@ public final class SensorAggregator {
     }
 
     static Number number(double value) {
-        double rounded = Math.round(value * 10.0) / 10.0;
+        double rounded = BigDecimal.valueOf(value).setScale(1, RoundingMode.HALF_UP).doubleValue();
         if (rounded == 0) rounded = 0;
         return rounded == Math.rint(rounded) ? (long) rounded : rounded;
     }
