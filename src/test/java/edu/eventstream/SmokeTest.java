@@ -84,4 +84,9 @@ class SmokeTest {
     void classifierSkipsInvalidRecords() {
         assertTrue(new EventClassifier().classifyLine("ts=1 severity=BOGUS device=d").isEmpty());
     }
+
+    @Test
+    void classifierRecognizesAccess() {
+        assertTrue(new EventClassifier().classifyLine("ts=1 user=u door=d result=GRANTED duration_ms=4").orElseThrow() instanceof AccessRecord);
+    }
 }
