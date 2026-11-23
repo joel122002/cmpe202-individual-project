@@ -16,6 +16,6 @@ The design has small immutable records, focused classes, and easy unit testing. 
 
 ## Extensibility
 
-Network Logs would add `NetworkLog`, its aggregator, classifier branch, and output registration. JSON Lines input would add an input parser implementing the same field-map boundary. CSV output would add another `OutputWriter` implementation; aggregators would remain unchanged.
+Network Logs would add `NetworkLog`, `NetworkLogAggregator`, a classifier branch, and output registration without changing existing aggregation logic. JSON Lines input would add a parser implementing the same field-map boundary. CSV output would add another `OutputWriter` implementation; aggregators would remain unchanged.
 
 The matching PlantUML source is in `docs/class-diagram.puml`.
