@@ -1,0 +1,4 @@
+ts=2024-05-10T08:00:00Z sensor=temperature_celsius device=thermostat-01 reading=21.5
+ts=2024-05-10T08:00:05Z severity=INFO device=thermostat-01 msg="Heartbeat OK"
+ts=2024-05-10T08:00:10Z user=user-42 door=door-A result=DENIED duration_ms=30
+ts=2024-05-10T08:00:15Z sensor=humidity_percent device=hygro-02 reading=45
