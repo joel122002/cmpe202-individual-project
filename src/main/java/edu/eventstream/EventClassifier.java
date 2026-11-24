@@ -11,9 +11,12 @@ public final class EventClassifier {
     }
 
     public Optional<Record> classify(Map<String, String> fields) {
+        if (!fields.containsKey("ts")) return Optional.empty();
         try {
-            if (fields.containsKey("sensor") && fields.containsKey("reading"))
-                return Optional.of(new SensorReading(fields.get("sensor"), Double.parseDouble(fields.get("reading"))));
+            if (fields.containsKey("sensor") && fields.containsKey("reading")) {
+                double reading = Double.parseDouble(fields.get("reading"));
+                if (Double.isFinite(reading)) return Optional.of(new SensorReading(fields.get("sensor"), reading));
+            }
         } catch (NumberFormatException ignored) { }
         try {
             if (fields.containsKey("severity") && fields.containsKey("device"))
