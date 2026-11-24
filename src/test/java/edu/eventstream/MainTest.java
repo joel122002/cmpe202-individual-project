@@ -19,5 +19,6 @@ class MainTest {
         Files.writeString(input, "ts=1 sensor=temp reading=21\n");
         assertEquals(0, Main.run(new String[]{"--file", input.toString(), "--outdir", output.toString()}));
         assertTrue(Files.exists(output.resolve("sensors.json")) && Files.exists(output.resolve("devices.json")) && Files.exists(output.resolve("access.json")));
+        assertTrue(Files.readString(output.resolve("sensors.json")).contains("temperature" ) || Files.readString(output.resolve("sensors.json")).contains("temp"));
     }
 }
