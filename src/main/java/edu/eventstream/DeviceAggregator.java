@@ -7,6 +7,7 @@ import java.util.Map;
 
 public final class DeviceAggregator {
     public Map<String, Object> aggregate(List<DeviceEvent> records) {
+        if (records.isEmpty()) return Map.of();
         Map<Severity, Integer> severityCounts = new EnumMap<>(Severity.class);
         Map<String, EnumMap<Severity, Integer>> devices = new LinkedHashMap<>();
         for (DeviceEvent record : records) {

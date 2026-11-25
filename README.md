@@ -7,7 +7,7 @@ The application keeps parsing, classification, aggregation, and output as separa
 Build with `mvn test package`, then run:
 
 ```text
-java -jar target/event-stream-analyzer-1.0-SNAPSHOT.jar --file events.txt --outdir results
+java -jar Joel_Varghese_EventStreamAnalyzer.jar --file events.txt --outdir results
 ```
 
 The `--file` argument is required. `--outdir` defaults to the current directory. The command always writes `sensors.json`, `devices.json`, and `access.json`; empty record types produce `{}`.
@@ -17,3 +17,5 @@ Malformed records are skipped. Percentiles use nearest rank; median uses the ave
 The timestamp field is accepted for input completeness and is not used in aggregation. Extra fields are ignored.
 
 Tests: `mvn test`. Package: `mvn package`.
+
+The runnable entry point is `edu.eventstream.EventStreamAnalyzer`; the packaged JAR includes its runtime dependencies.

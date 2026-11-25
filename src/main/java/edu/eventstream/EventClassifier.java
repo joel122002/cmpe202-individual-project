@@ -7,13 +7,14 @@ public final class EventClassifier {
     private final EventParser parser = new EventParser();
 
     public Optional<Record> classifyLine(String line) {
+        if (line.indexOf('\uFFFD') >= 0) return Optional.empty();
         return classify(parser.parse(line));
     }
 
     public Optional<Record> classify(Map<String, String> fields) {
         if (!fields.containsKey("ts")) return Optional.empty();
         try {
-            if (fields.containsKey("sensor") && fields.containsKey("reading")) {
+            if (fields.containsKey("sensor") && !fields.get("sensor").isBlank() && fields.containsKey("reading")) {
                 double reading = Double.parseDouble(fields.get("reading"));
                 if (Double.isFinite(reading)) return Optional.of(new SensorReading(fields.get("sensor"), reading));
             }

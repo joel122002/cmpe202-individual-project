@@ -1,5 +1,7 @@
 @startuml
-class Main
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+class EventStreamAnalyzer
 class EventParser
 class EventClassifier <<Factory-like>>
 interface Record
@@ -7,19 +9,20 @@ class SensorReading
 class DeviceEvent
 class AccessRecord
 interface OutputWriter
+interface OutputWriter
 class JsonOutput
 class SensorAggregator <<Strategy-like>>
 class DeviceAggregator <<Strategy-like>>
 class AccessAggregator <<Strategy-like>>
-Main --> EventParser
-Main --> EventClassifier
+EventStreamAnalyzer --> EventParser
+EventStreamAnalyzer --> EventClassifier
 EventClassifier ..> Record : creates
 Record <|.. SensorReading
 Record <|.. DeviceEvent
 Record <|.. AccessRecord
-Main --> SensorAggregator
-Main --> DeviceAggregator
-Main --> AccessAggregator
+EventStreamAnalyzer --> SensorAggregator
+EventStreamAnalyzer --> DeviceAggregator
+EventStreamAnalyzer --> AccessAggregator
 OutputWriter <|.. JsonOutput
-Main --> OutputWriter
+EventStreamAnalyzer --> OutputWriter
 @enduml

@@ -5,9 +5,11 @@ import java.util.Map;
 
 public final class EventParser {
     public Map<String, String> parse(String line) {
+        if (line.startsWith("\uFEFF")) line = line.substring(1);
         Map<String, String> fields = new LinkedHashMap<>();
         for (int i = 0; i < line.length();) {
-            while (i < line.length() && line.charAt(i) == ' ') i++;
+            while (i < line.length() && Character.isWhitespace(line.charAt(i))) i++;
+            if (i == line.length()) break;
             int equals = line.indexOf('=', i);
             if (equals <= i) return Map.of();
             String key = line.substring(i, equals);
@@ -19,13 +21,13 @@ public final class EventParser {
                 value = line.substring(i + 1, end);
                 i = end + 1;
             } else {
-                int end = line.indexOf(' ', i);
-                if (end < 0) end = line.length();
+                int end = i;
+                while (end < line.length() && !Character.isWhitespace(line.charAt(end))) end++;
                 value = line.substring(i, end);
                 i = end;
             }
             fields.put(key, value);
-            while (i < line.length() && line.charAt(i) == ' ') i++;
+            while (i < line.length() && Character.isWhitespace(line.charAt(i))) i++;
         }
         return fields;
     }
