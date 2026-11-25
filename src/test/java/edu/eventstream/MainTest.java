@@ -27,6 +27,6 @@ class MainTest {
         var input = Files.createTempFile("empty-events", ".txt");
         var output = Files.createTempDirectory("empty-results");
         assertEquals(0, Main.run(new String[]{"--file", input.toString(), "--outdir", output.toString()}));
-        assertTrue(Files.readString(output.resolve("access.json")).trim().equals("{}"));
+        assertTrue(Files.readString(output.resolve("access.json")).replaceAll("\\s", "").equals("{}"));
     }
 }
