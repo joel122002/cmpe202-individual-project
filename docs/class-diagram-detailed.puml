@@ -1,0 +1,92 @@
+@startuml
+title Event Stream Analyzer - Public Methods UML
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam shadowing false
+
+package "edu.eventstream" as eventstream {
+
+  class Main {
+    +{static} main(args: String[]): void
+  }
+
+  class EventStreamAnalyzer {
+    +{static} main(args: String[]): void
+  }
+
+  class EventParser {
+    +parse(line: String): Map<String, String>
+  }
+
+  class EventClassifier {
+    +classifyLine(line: String): Optional<Record>
+    +classify(fields: Map<String, String>): Optional<Record>
+  }
+
+  interface Record <<sealed>>
+
+  enum Severity {
+    CRITICAL
+    ERROR
+    WARN
+    INFO
+  }
+
+  class SensorReading {
+    +sensor(): String
+    +reading(): double
+  }
+
+  class DeviceEvent {
+    +severity(): Severity
+    +device(): String
+  }
+
+  class AccessRecord {
+    +user(): String
+    +door(): String
+    +result(): String
+    +durationMs(): int
+  }
+
+  class SensorAggregator {
+    +aggregate(records: List<SensorReading>): Map<String, Map<String, Object>>
+  }
+
+  class DeviceAggregator {
+    +aggregate(records: List<DeviceEvent>): Map<String, Object>
+  }
+
+  class AccessAggregator {
+    +aggregate(records: List<AccessRecord>): Map<String, Object>
+  }
+
+  interface OutputWriter {
+    +write(outdir: Path, sensors: Map<String, ?>, devices: Map<String, ?>, access: Map<String, ?>): void
+  }
+
+  class JsonOutput {
+    +write(outdir: Path, sensors: Map<String, ?>, devices: Map<String, ?>, access: Map<String, ?>): void
+  }
+}
+
+Main ..> EventStreamAnalyzer : delegates
+EventStreamAnalyzer --> EventClassifier
+EventStreamAnalyzer --> SensorAggregator
+EventStreamAnalyzer --> DeviceAggregator
+EventStreamAnalyzer --> AccessAggregator
+EventStreamAnalyzer --> OutputWriter
+EventClassifier ..> EventParser
+EventClassifier ..> Record : creates
+Record <|.. SensorReading
+Record <|.. DeviceEvent
+Record <|.. AccessRecord
+DeviceEvent --> Severity
+OutputWriter <|.. JsonOutput
+SensorAggregator ..> SensorReading
+DeviceAggregator ..> DeviceEvent
+AccessAggregator ..> AccessRecord
+
+@enduml
